@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כרטיסיות מילים באנגלית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:light-dark(#0f5f5b,#08302e);--card:light-dark(#ffffff,#132826);--ink:light-dark(#10302e,#e8f3f1);--soft:light-dark(#4d6967,#a6c2bf);--line:light-dark(#d5e4e2,#24423f);--acc:#ff7a59;--ok:light-dark(#0f7a5a,#5fd3a6);--page:light-dark(#eef5f4,#0c1d1c);--chip:light-dark(#e3efed,#1b3633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 70px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 6px;font-weight:700}
+.sub{margin:0;color:#cfe7e4;font-size:15px}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px;color:#e6f4f2}
+.stats b{color:#fff;font-size:18px}
+main{padding:0 16px 40px;margin-top:-54px}
+button{font:inherit}
+.pick{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);margin-bottom:12px}
+.pick summary{cursor:pointer;padding:14px 16px;font-weight:500;list-style:none;display:flex;gap:8px;align-items:center;min-height:48px}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"▾";margin-inline-start:auto;color:var(--soft)}
+.pick[open] summary::after{content:"▴"}
+.pick summary span{color:var(--soft);font-weight:400;font-size:14px}
+.pin{padding:0 16px 16px}
+.pin h3{font-size:15px;margin:10px 0 6px;color:var(--soft);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.g{display:grid;grid-template-columns:28px minmax(0,1fr) 80px 48px;gap:10px;align-items:center;font-size:15px;padding:7px 6px;border-radius:10px;cursor:pointer;width:100%;background:transparent;border:0;color:var(--ink);text-align:start;min-height:44px}
+.g:hover{background:var(--chip)}
+.g .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:14px}
+.g[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.g small{color:var(--soft);text-align:start}
+.mini{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ok)}
+.links{display:flex;gap:14px;margin:4px 6px 0;font-size:14px}
+.links button{background:none;border:0;color:var(--ok);cursor:pointer;padding:6px 0;text-decoration:underline}
+.pool{margin:12px 0 0;font-size:14px;color:var(--soft)}
+#ws{width:100%;min-height:44px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:transparent;color:var(--ink)}
+.wr{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wr span{flex:1}.wr b{direction:ltr;unicode-bidi:isolate}
+.wr button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;cursor:pointer;flex:none}
+.card{background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 24px;cursor:pointer;position:relative;user-select:none}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card .tag{position:absolute;top:14px;inset-inline-start:16px;font-size:13px;color:var(--soft)}
+.badges{position:absolute;top:12px;inset-inline-end:14px;display:flex;gap:6px}
+.badges span{font-size:13px;border-radius:99px;padding:2px 10px}
+.star{color:#fff;background:var(--acc)}
+.lv{background:var(--chip);color:var(--ink)}
+.en{direction:ltr;font-size:clamp(34px,8vw,52px);line-height:1.1;font-weight:700;margin:0;overflow-wrap:anywhere}
+.hint{color:var(--soft);margin-top:18px;font-size:15px}
+.he{font-size:clamp(24px,5.5vw,32px);font-weight:500;margin:18px 0 0;color:var(--ok)}
+.def{direction:ltr;color:var(--soft);font-size:16px;margin:10px 0 0;max-width:34em}
+.say{margin-top:14px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.btns button{min-height:58px;border-radius:16px;border:0;font-size:18px;font-weight:700;cursor:pointer}
+.yes{background:var(--ok);color:#fff}
+.no{background:var(--card);color:var(--ink);border:2px solid var(--line)!important}
+.skip{background:transparent;color:var(--soft);border:2px dashed var(--line)!important;font-weight:500!important}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.tools button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;cursor:pointer}
+.tools button:disabled{opacity:.45;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opts button{min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;font-weight:500;cursor:pointer;padding:8px 12px;text-align:center}
+.opts button:disabled{cursor:default;color:var(--ink);opacity:1}
+.opts button.right,.opts button.right:disabled{background:#0a5c43;border-color:#0a5c43;color:#fff;font-weight:700}
+.opts button.wrong,.opts button.wrong:disabled{background:#a3231a;border-color:#a3231a;color:#fff;font-weight:700}
+.fb{text-align:center;margin-top:12px;font-weight:500}
+.nextb{display:block;width:100%;margin-top:10px;min-height:54px;border-radius:16px;border:0;background:var(--band);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.fx{position:fixed;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px;pointer-events:none;z-index:9;animation:fx .9s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.done{text-align:center;cursor:default}
+.done h2{font-size:30px;margin:0 0 6px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dlg.on{display:flex}
+.dlg>div{background:var(--card);border-radius:18px;padding:22px;max-width:380px;text-align:center}
+.dlg p{margin:0 0 14px}
+.dlg .row{display:flex;gap:10px;justify-content:center}
+.dlg button{min-height:44px;border-radius:12px;border:0;padding:0 18px;cursor:pointer}
+.red{background:#c43d2a;color:#fff}.gray{background:var(--line);color:var(--ink)}
+.note{color:var(--soft);font-size:13px;text-align:center;margin-top:18px}
+@media (max-width:420px){.btns button{font-size:16px}.opts{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:26px minmax(0,1fr) 54px 44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>כרטיסיות מילים באנגלית</h1>
+<p class="sub">אנגלית מתקדמים, מכללת הרצוג. מילה מסומנת "יודע" אחרי 3 תשובות נכונות או לחיצה על "יודע", ומילה שצריכה חיזוק חוזרת 5 פעמים.</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="stats"><span>יודע <b id="kn">0</b> מתוך <b id="tot">0</b></span><span id="dk"></span></div>
+</div></header>
+<main><div class="wrap">
+<details class="pick" id="pick">
+<summary>מה לתרגל <span id="sum"></span></summary>
+<div class="pin">
+<h3>סוג תרגול</h3>
+<div class="chips" id="md"></div>
+<h3>נושאים (אפשר לבחור כמה)</h3>
+<div id="gl"></div>
+<div class="links"><button type="button" id="allc">לבחור הכל</button><button type="button" id="nonec">לנקות</button></div>
+<h3>רמת קושי</h3>
+<div class="chips" id="lv"></div>
+<h3>כמה מילים בסבב</h3>
+<div class="chips" id="sz"></div>
+<p class="pool" id="pool"></p>
+<h3>ניהול הזיכרון</h3>
+<input id="ws" type="search" placeholder="חיפוש מילה, באנגלית או בעברית" autocomplete="off">
+<div id="wl"></div>
+<div class="links"><button type="button" id="reset">מחיקת כל ההתקדמות</button></div>
+</div>
+</details>
+<div id="stage"></div>
+<div class="tools">
+<button id="undo" type="button">ביטול הלחיצה האחרונה</button>
+<button id="newr" type="button">סבב חדש</button>
+</div>
+<p class="note">ההתקדמות נשמרת בדפדפן במכשיר הזה. מי שמחליף מכשיר או דפדפן, או מוחק את נתוני הדפדפן, מתחיל מאפס. רשימת המילים: Scientific Vocabulary 250 ו-Test Vocabulary Worksheet מהקורס במוודל. התרגום לעברית ורמות הקושי נוספו לצורך התרגול.</p>
+</div></main>
+<div class="dlg" id="dlg"><div><p>למחוק את כל הסימונים ולהתחיל מאפס?</p><div class="row"><button class="red" id="dy" type="button">כן, מאפס</button><button class="gray" id="dn" type="button">לא</button></div></div></div>
+<script>
+{
+const G=[
+["Teacher's list: 18.12",[]],
+["שאלות ורעיונות מחקר",`scientific method|השיטה המדעית;research|מחקר;study|מחקר, לימוד;researcher|חוקר;scientist|מדען;research question|שאלת המחקר;aim|מטרה;purpose|מטרה, תכלית;objective|יעד, מטרה;hypothesis|השערה;prediction|תחזית, ניבוי;theory|תיאוריה;evidence|ראיה, ראיות;observation|תצפית;phenomenon|תופעה;problem|בעיה;explanation|הסבר;assumption|הנחה;knowledge|ידע;background|רקע;previous research|מחקר קודם;investigate|לחקור;examine|לבדוק, לבחון;explore|לחקור, לגלות;identify|לזהות`],
+["תכנון ניסוי",`experiment|ניסוי;experimental|ניסויי;conduct an experiment|לערוך ניסוי;carry out|לבצע;design|תכנון, מערך המחקר;method|שיטה;procedure|הליך, נוהל;stage|שלב;step|צעד, שלב;equipment|ציוד;materials|חומרים;laboratory|מעבדה;setting|סביבה, מסגרת;condition|תנאי;controlled conditions|תנאים מבוקרים;variable|משתנה;independent variable|משתנה בלתי תלוי;dependent variable|משתנה תלוי;control group|קבוצת ביקורת;experimental group|קבוצת ניסוי;factor|גורם;treatment|טיפול;intervention|התערבות;compare|להשוות;comparison|השוואה`],
+["משתתפים ואיסוף מידע",`participant|משתתף;subject|נבדק;volunteer|מתנדב;population|אוכלוסייה;sample|מדגם;sample size|גודל המדגם;select|לבחור;selection|בחירה;random|אקראי;randomly assign|לשבץ באופן אקראי;representative sample|מדגם מייצג;survey|סקר;questionnaire|שאלון;interview|ראיון;response|תגובה, תשובה;collect|לאסוף;record|לתעד, לרשום;measure|למדוד;measurement|מדידה;observe|לצפות, להתבונן;monitor|לעקוב, לנטר;data|נתונים;information|מידע;source|מקור;obtain|להשיג, לקבל`],
+["הבנת התוצאות",`result|תוצאה;finding|ממצא;outcome|תוצאה;analyze|לנתח;analysis|ניתוח;calculate|לחשב;average|ממוצע;percentage|אחוז;proportion|יחס, חלק יחסי;rate|שיעור, קצב;amount|כמות;quantity|כמות;frequency|תדירות;range|טווח;score|ציון;value|ערך;table|טבלה;graph|גרף;chart|תרשים;figure|איור, תרשים;pattern|דפוס;trend|מגמה;difference|הבדל;similarity|דמיון;statistically significant|מובהק סטטיסטית`],
+["סיבה, תוצאה ושינוי",`cause|סיבה; לגרום;effect|השפעה, תוצאה;affect|להשפיע על;influence|השפעה; להשפיע;impact|השפעה;lead to|להוביל ל;result in|לגרום ל, להסתיים ב;result from|לנבוע מ;due to|בגלל, עקב;contribute to|לתרום ל;relationship|קשר;association|קשר, זיקה;correlation|מתאם;increase|עלייה; לעלות;decrease|ירידה; לרדת;reduce|להפחית;improve|לשפר;improvement|שיפור;remain|להישאר;stable|יציב;change|שינוי; לשנות;vary|להשתנות, להיות שונה;variation|שונות;depend on|להיות תלוי ב;prevent|למנוע`],
+["פירוש ממצאים ומסקנות",`indicate|להצביע על;suggest|להציע, לרמוז;show|להראות;demonstrate|להראות, להוכיח;reveal|לחשוף, לגלות;support|לתמוך;confirm|לאשר;reject|לדחות;prove|להוכיח;interpret|לפרש;explain|להסביר;describe|לתאר;report|לדווח; דוח;conclude|להסיק;conclusion|מסקנה;infer|להסיק;implication|השלכה;claim|טענה; לטעון;argue|לטעון;according to|לפי;based on|מבוסס על;consistent with|תואם את;contradict|לסתור;summarize|לסכם;further research|מחקר נוסף`],
+["הערכת איכות המחקר",`reliable|אמין;reliability|מהימנות;valid|תקף;validity|תוקף;accurate|מדויק;accuracy|דיוק;error|טעות;bias|הטיה;limitation|מגבלה;strength|חוזקה;weakness|חולשה;relevant|רלוונטי, נוגע לעניין;appropriate|מתאים;sufficient|מספיק;insufficient|לא מספיק;consistent|עקבי;repeat|לחזור על;replicate|לשחזר (ניסוי);assess|להעריך;evaluate|להעריך;generalize|להכליל;ethical|אתי;informed consent|הסכמה מדעת;privacy|פרטיות;peer review|ביקורת עמיתים`],
+["מילות קישור במאמר",`however|אולם;although|למרות ש;even though|אף על פי ש;whereas|ואילו;while|בעוד ש;despite|למרות;in contrast|לעומת זאת;unlike|בניגוד ל;nevertheless|בכל זאת;therefore|לכן;thus|לפיכך;consequently|כתוצאה מכך;because|כי, מפני ש;since|מכיוון ש; מאז;as a result|כתוצאה מכך;furthermore|יתרה מזו;moreover|נוסף על כך;in addition|בנוסף;similarly|באופן דומה;for example|לדוגמה;such as|כמו;in particular|במיוחד;in order to|כדי;unless|אלא אם כן;otherwise|אחרת`],
+["דיוק וחוסר ודאות",`may|ייתכן ש;might|אולי, עשוי;likely|סביר;unlikely|לא סביר;possible|אפשרי;probable|סביר, צפוי;certain|ודאי, בטוח;uncertain|לא ודאי;tend to|נוטה ל;appear to|נראה ש;approximately|בערך;relatively|יחסית;mainly|בעיקר;generally|בדרך כלל;frequently|לעתים קרובות;rarely|לעתים רחוקות;significantly|באופן משמעותי;slightly|מעט;considerably|במידה ניכרת;at least|לפחות;on average|בממוצע;the majority|הרוב;the minority|המיעוט;respectively|בהתאמה;overall|בסך הכל`],
+["מבנה מאמר והוראות מבחן",`title|כותרת;abstract|תקציר;introduction|מבוא;literature review|סקירת ספרות;methods|שיטות המחקר;discussion|דיון;reference|מקור, הפניה;paragraph|פסקה;main idea|רעיון מרכזי;topic|נושא;heading|כותרת של פרק;statement|משפט, טענה;detail|פרט;example|דוגמה;refer to|להתייחס ל;mention|להזכיר;distinguish|להבחין;explain why|להסביר מדוע;justify|לנמק, להצדיק;list|לפרט ברשימה; רשימה;complete|להשלים;choose|לבחור;match|להתאים;in your own words|במילים שלך;evidence from the text|ראיה מהטקסט`]
+];
+/* מילות המבחן: המילה כפי שמופיעה בדף המבחן, המילה ברשימת ה-250 אם קיימת, והגדרה מהדף */
+const T=`participants|participant|People who take part in a study or activity.
+decades||עשורים|Periods of ten years.
+expanded||התרחב, גדל|Grew in size or included more people or things.
+descendants||צאצאים|A person’s children, grandchildren and later generations.
+maintain||לשמור על, לתחזק|To keep something strong or in good condition.
+challenged||ערער על, הטיל ספק|Questioned whether an idea was true.
+findings|finding|Information discovered through research.
+neglected||מוזנח, לא קיבל תשומת לב|Given too little care or attention.
+belonging||שייכות|The feeling of being accepted as part of a group.
+conscious||מכוון, מודע|Done on purpose and with thought.
+beneficial||מועיל|Helpful or likely to produce a good result.
+isolated||מבודד|Cut off from other people or feeling alone.
+investigate|investigate|To examine a question carefully to discover the facts.
+quantity|quantity|The number or amount of something.
+predictors||מנבאים, סימנים מקדימים|Signs that help us judge what is likely to happen.
+purpose|purpose|The reason for doing something.
+unique||ייחודי|Unlike anything else in a particular way.
+conclusion|conclusion|A judgment reached after considering the evidence.
+compared|compare|Examined two or more things to see how they differ or are alike.
+effect|effect|A change or result caused by something.
+mention|mention|To refer to someone or something briefly.
+method|method|The way something is done.
+results|result|What a study or experiment showed.
+recommend||להמליץ|To suggest something as a good choice.
+emphasized||הדגיש|Gave special importance or attention to something.`;
+
+const W=[],byEn={};
+G.forEach(([name,s],gi)=>{if(typeof s!=="string")return;s.split(';').reduce((a,x)=>{ // handle "he; he" inside value
+  if(x.includes('|')||!a.length)a.push(x);else a[a.length-1]+=';'+x;return a},[]).forEach((x,i)=>{
+  const [en,he]=x.split('|');const w={id:String(W.length+1),en:en.trim(),he:he.trim(),g:gi,def:'',t:0};W.push(w);byEn[w.en]=w;});});
+const TW=[];
+T.split('\n').forEach((l,i)=>{const p=l.split('|');
+  if(p.length===3){const w=byEn[p[1]];w.t=1;w.def=p[2];if(w.en!==p[0])w.as=p[0];TW.push(w);}
+  else{const w={id:'t'+(i+1),en:p[0],he:p[2],def:p[3],g:0,t:1};W.push(w);TW.push(w);}});
+
+
+/* רמות קושי: 1 קל, 2 בינוני (ברירת מחדל), 3 קשה */
+const EASY=new Set(`research,study,scientist,researcher,scientific method,research question,aim,purpose,problem,explanation,knowledge,background,theory,experiment,step,stage,design,method,equipment,materials,laboratory,compare,volunteer,select,survey,interview,collect,record,measure,observe,data,information,source,result,average,percentage,amount,score,table,graph,chart,difference,cause,effect,change,increase,decrease,improve,reduce,remain,prevent,show,explain,describe,report,support,prove,according to,based on,summarize,error,strength,weakness,repeat,privacy,however,although,while,unlike,therefore,because,since,as a result,in addition,for example,such as,in order to,unless,otherwise,may,might,possible,likely,unlikely,mainly,generally,rarely,slightly,at least,on average,the majority,the minority,overall,title,introduction,paragraph,main idea,topic,detail,example,mention,explain why,choose,match,complete,list,in your own words,decades,unique,recommend,participant`.split(','));
+const HARD=new Set(`phenomenon,hypothesis,assumption,objective,procedure,intervention,independent variable,dependent variable,controlled conditions,representative sample,randomly assign,questionnaire,obtain,proportion,frequency,statistically significant,correlation,association,variation,contribute to,result from,implication,infer,contradict,consistent with,demonstrate,interpret,reliability,validity,bias,limitation,insufficient,replicate,assess,generalize,informed consent,peer review,whereas,nevertheless,consequently,thus,furthermore,moreover,probable,tend to,respectively,considerably,approximately,abstract,literature review,distinguish,justify,descendants,predictors,neglected,conscious,challenged,emphasized,beneficial,monitor`.split(','));
+W.forEach(w=>{w.lv=EASY.has(w.en)?1:HARD.has(w.en)?3:2});
+const LV=['','קל','בינוני','קשה'],SIZES=[10,20,30,50,0];
+
+const $=i=>document.getElementById(i);
+const KEY='herzog-vocab-known-v1';
+let mode='q',ans=null,opts=[],okc={},need={},resetSeen=0,known=new Set(),miss={},cats=null,lvls=[1,2,3],size=50,hist=[],queue=[],cur=null,flipped=false,round=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');known=new Set(s.k||[]);miss=s.m||{};
+  if(Array.isArray(s.c))cats=s.c;else if(s.d&&s.d!=='all')cats=[String(s.d)];
+  if(Array.isArray(s.l)&&s.l.length)lvls=s.l;if(s.z!==undefined)size=+s.z;if(s.q==='c')mode='c';okc=s.o||{};need=s.n||{};resetSeen=+s.r||0}catch(e){}
+if(!cats)cats=G.map((g,i)=>String(i));
+if(!SIZES.includes(size))size=50;
+/* ההתקדמות נשמרת לפי המילה באנגלית, כדי שהוספת מילים לא תבלבל את המספור */
+const byKey={};W.forEach(w=>{byKey[w.en+'|'+w.he]=w;if(!byKey[w.en])byKey[w.en]=w});
+const kOf=w=>w.en+'|'+w.he;
+const mapK=o=>Object.fromEntries(Object.entries(o).filter(([id,v])=>v>0).map(([id,v])=>{const w=W.find(x=>x.id===id);return w?[kOf(w),v]:null}).filter(Boolean));
+const toKeys=()=>({oe:mapK(okc),ne:mapK(need),ke:W.filter(w=>known.has(w.id)).map(kOf),me:Object.fromEntries(Object.entries(miss).filter(([id,v])=>v>0).map(([id,v])=>{const w=W.find(x=>x.id===id);return w?[kOf(w),v]:null}).filter(Boolean))});
+function fromKeys(ke,me,oe,ne){Object.entries(oe||{}).forEach(([k,v])=>{const w=byKey[k];if(w)okc[w.id]=Math.max(okc[w.id]||0,+v||0)});Object.entries(ne||{}).forEach(([k,v])=>{const w=byKey[k];if(w)need[w.id]=Math.max(need[w.id]||0,+v||0)});(ke||[]).forEach(k=>{const w=byKey[k];if(w)known.add(w.id)});Object.entries(me||{}).forEach(([k,v])=>{const w=byKey[k];if(w)miss[w.id]=Math.max(miss[w.id]||0,+v||0)})}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.ke){known=new Set();miss={};okc={};need={};fromKeys(s.ke,s.me,s.oe,s.ne)}}catch(e){}
+/* ההתקדמות נשמרת רק בדפדפן הזה */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.assign({k:[...known],m:miss,o:okc,n:need,r:resetSeen,c:cats,l:lvls,z:size,q:mode},toKeys())))}catch(e){}}
+
+const inGroup=(w,gi)=>gi===0?!!w.t:w.g===gi;
+const groupWords=gi=>W.filter(w=>inGroup(w,gi));
+const inPick=w=>lvls.includes(w.lv)&&cats.some(c=>inGroup(w,+c));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* מילים עם יותר "עוד לא" נכנסות לסבב קודם; בתוך הסבב הסדר מעורבב */
+const NEED=3,needOf=w=>need[w.id]||NEED,pri=w=>(miss[w.id]||0)+(needOf(w)>NEED?3:0);
+/* מילה שחוזרת נכנסת למקום אקראי בהמשך הסבב */
+function back(w){const pos=queue.length?1+Math.floor(Math.random()*queue.length):0;queue.splice(Math.min(pos,queue.length),0,w)}
+function build(){
+  const pool=shuffle(W.filter(w=>inPick(w)&&!known.has(w.id))).sort((a,b)=>pri(b)-pri(a));
+  queue=shuffle(size>0?pool.slice(0,size):pool);round=queue.length;hist=[];next()}
+function next(){clearTimeout(tm);cur=queue.shift()||null;flipped=false;ans=null;opts=cur?makeOpts(cur):[];draw()}
+/* אמריקאי: התרגום הנכון ועוד 3 מאותו נושא קודם, בלי כפילויות */
+function makeOpts(w){const seen=new Set([w.he]),out=[w];
+  const near=shuffle(W.filter(x=>x!==w&&(x.g===w.g||(w.t&&x.t)))),far=shuffle(W.filter(x=>x!==w));
+  for(const x of near.concat(far)){if(out.length>=4)break;if(!seen.has(x.he)){seen.add(x.he);out.push(x)}}
+  return shuffle(out)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function drawPick(){
+  $('gl').innerHTML=G.map(([n],gi)=>{const g=groupWords(gi),k=g.filter(w=>known.has(w.id)).length,on=cats.includes(String(gi));
+    return '<button type="button" class="g" data-c="'+gi+'" aria-pressed="'+on+'"><span class="box">'+(on?'✓':'')+'</span><span>'+esc(n)+'</span><div class="mini"><i style="width:'+(k/g.length*100)+'%"></i></div><small>'+k+'/'+g.length+'</small></button>'}).join('');
+  $('lv').innerHTML=[1,2,3].map(l=>'<button type="button" data-l="'+l+'" aria-pressed="'+lvls.includes(l)+'">'+LV[l]+' ('+W.filter(w=>w.lv===l).length+')</button>').join('');
+  $('md').innerHTML=[['c','כרטיסיות'],['q','אמריקאי (4 תשובות)']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(mode===k)+'">'+n+'</button>').join('');
+  $('sz').innerHTML=SIZES.map(z=>'<button type="button" data-z="'+z+'" aria-pressed="'+(z===size)+'">'+(z?z:'הכל')+'</button>').join('');
+  const p=W.filter(w=>inPick(w)),left=p.filter(w=>!known.has(w.id)).length;
+  $('pool').textContent='בבחירה הזו יש '+p.length+' מילים, ועוד לא סימנת '+left+' מהן.';
+  const cn=cats.length===G.length?'כל הנושאים':cats.length===1?G[+cats[0]][0]:cats.length+' נושאים';
+  $('sum').textContent=(mode==='q'?'אמריקאי · ':'')+cn+' · '+(lvls.length===3?'כל הרמות':lvls.map(l=>LV[l]).join(', '))+' · '+(size?size+' מילים':'כל המילים');
+  $('dk').textContent=cats.length===G.length&&lvls.length===3?'':'בבחירה שלך: '+(p.length-left)+' מתוך '+p.length;
+}
+function draw(){
+  const all=W.length,ka=W.filter(w=>known.has(w.id)).length;
+  $('kn').textContent=ka;$('tot').textContent=all;$('bar').style.width=(ka/all*100)+'%';
+  drawPick();
+  $('undo').disabled=!hist.length&&!ans;
+  const st=$('stage');
+  const rest=W.filter(w=>inPick(w)&&!known.has(w.id)).length;
+  if(!cur){
+    st.innerHTML=!cats.length||!lvls.length?'<div class="card done"><h2>לא נבחרו מילים</h2><p class="hint">בחרו לפחות נושא אחד ורמה אחת למעלה.</p></div>'
+     :rest>0?'<div class="card done"><h2>כל הכבוד!</h2><p>'+(round?'סיימת סבב של '+round+' מילים.':'')+'</p><p class="hint">נשארו עוד '+rest+' מילים שלא סימנת בבחירה הזו.</p><button class="say" id="again" type="button">סבב חדש</button></div>'
+     :'<div class="card done"><h2>כל הכבוד!</h2><p>סימנת את כל המילים בבחירה הזו כ"יודע".</p><p class="hint">אפשר לבחור נושאים או רמות אחרים למעלה.</p></div>';
+    if($('again'))$('again').onclick=build;return}
+  const left=queue.length+1;
+  const sayBtn='<button class="say" id="say" type="button" aria-label="השמע את המילה"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>השמע</button>';
+  const badges='<span class="tag">נשארו בסבב '+left+'</span><div class="badges">'+(needOf(cur)>NEED?'<span class="star">צריכה חיזוק</span>':'')+(cur.t?'<span class="star">רשימת המורה</span>':'')+'<span class="lv">'+LV[cur.lv]+'</span></div>';
+  if(mode==='q'){
+    st.innerHTML='<div class="card done">'+badges+'<p class="en">'+esc(cur.as||cur.en)+'</p><p class="hint">מה התרגום הנכון? <span dir="ltr" title="תשובות נכונות">'+'●'.repeat(Math.min(okc[cur.id]||0,needOf(cur)))+'○'.repeat(Math.max(0,needOf(cur)-(okc[cur.id]||0)))+'</span></p>'+(ans&&cur.def?'<p class="def">'+esc(cur.def)+'</p>':'')+sayBtn+'</div>'+
+     '<div class="opts">'+opts.map((o,i)=>{const c=ans?(o===cur?' right':o===ans.pick?' wrong':''):'';return '<button type="button" data-o="'+i+'" class="'+c+'"'+(ans?' disabled':'')+'>'+esc(o.he)+'</button>'}).join('')+'</div>'+
+     (ans?'<p class="fb" style="color:'+(ans.ok?'var(--ok)':'#c43d2a')+'">'+(ans.ok?(ans.full?'נכון! '+needOf(cur)+' פעמים, המילה סומנה כ"יודע".':'נכון! '+(okc[cur.id]||0)+' מתוך '+needOf(cur)+'. נשמר לסבבים הבאים.'):'לא נכון. התשובה הנכונה בירוק. המילה סומנה כ"לא יודע" ותחזור לתרגול. עוברים לבאה בעוד 4 שניות.')+'</p><button class="nextb" id="nx" type="button">הבא</button><div class="btns" style="grid-template-columns:1fr"><button class="skip" id="rf" type="button">צריכה חיזוק (5 פעמים)</button></div>'
+         :'<div class="btns"><button class="skip" id="rf" type="button">צריכה חיזוק</button><button class="skip" id="skip" type="button">דלג</button><button class="yes" id="kn2" type="button">יודע ✓</button></div>');
+    st.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+    if($('nx')){$('nx').onclick=after;$('nx').focus()}
+    $('rf').onclick=reinforce;
+    if(!ans){$('skip').onclick=skip;$('kn2').onclick=yes}
+    $('say').onclick=()=>{try{const u=new SpeechSynthesisUtterance(cur.as||cur.en);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+    return}
+  st.innerHTML='<div class="card" id="card" tabindex="0" role="button" aria-label="הפוך כרטיס">'+
+   '<span class="tag">נשארו בסבב '+left+'</span><div class="badges">'+(cur.t?'<span class="star">רשימת המורה</span>':'')+'<span class="lv">'+LV[cur.lv]+'</span></div>'+
+   '<p class="en">'+esc(cur.as||cur.en)+'</p>'+
+   (flipped?'<p class="he" dir="rtl">'+esc(cur.he)+'</p>'+(cur.def?'<p class="def">'+esc(cur.def)+'</p>':'')+(cur.as?'<p class="def">('+esc(cur.en)+')</p>':''):'<p class="hint">לחיצה על הכרטיס מראה את הפירוש</p>')+
+   '<button class="say" id="say" type="button" aria-label="השמע את המילה"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>השמע</button>'+
+   '</div><div class="btns"><button class="no" id="no" type="button">עוד לא</button><button class="skip" id="skip" type="button">דלג</button><button class="yes" id="yes" type="button">יודע ✓</button></div>';
+  $('card').onclick=e=>{if(e.target.closest('#say'))return;flipped=!flipped;draw();$('card').focus()};
+  $('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipped=!flipped;draw();$('card').focus()}};
+  $('say').onclick=()=>{try{const u=new SpeechSynthesisUtterance(cur.as||cur.en);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+  $('yes').onclick=yes;$('no').onclick=no;$('skip').onclick=skip;
+}
+let tm=null;
+function pick(i){if(!cur||ans)return;const o=opts[i],w=cur,po=okc[w.id];ans={pick:o,ok:o===w,po};if(ans.ok){okc[w.id]=(okc[w.id]||0)+1;ans.full=okc[w.id]>=needOf(w);save()}draw();if(ans.ok){tm=setTimeout(()=>{if(ans&&cur===w)after()},1000);boom()}else tm=setTimeout(()=>{if(ans&&cur===w)after()},4000)}
+function after(){if(!ans)return;clearTimeout(tm);if(!ans.ok)no();else if(ans.full)yes();else good()}
+function snap(w,k){return {w,k,po:ans&&ans.ok?ans.po:okc[w.id],pn:need[w.id],pm:miss[w.id]}}
+/* נכון אבל עוד לא 3 פעמים: המילה יוצאת מהסבב, והספירה נשמרת לסבבים הבאים */
+function good(){if(!cur)return;hist.push(snap(cur,'g'));next()}
+/* צריכה חיזוק: המילה צריכה 5 תשובות נכונות */
+function reinforce(){if(!cur)return;clearTimeout(tm);const h=snap(cur,'r');if(ans&&!ans.ok)miss[cur.id]=(miss[cur.id]||0)+1;need[cur.id]=5;okc[cur.id]=0;hist.push(h);save();back(cur);next()}
+/* זיקוקים קטנים בתשובה נכונה */
+function boom(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=document.querySelector('.opts .right');if(!b)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#ff7a59','#ffd23f','#5fd3a6','#4aa8ff','#ff5fa2'];
+  for(let i=0;i<28;i++){const s=document.createElement('span'),a=Math.random()*Math.PI*2,d=50+Math.random()*90;s.className='fx';s.style.left=cx+'px';s.style.top=cy+'px';s.style.background=cols[i%5];s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-30+'px');s.style.setProperty('--r',Math.random()*540+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}catch(e){}}
+function yes(){if(!cur)return;hist.push(snap(cur,'y'));known.add(cur.id);save();next()}
+function no(){if(!cur)return;hist.push(snap(cur,'n'));miss[cur.id]=(miss[cur.id]||0)+1;save();back(cur);next()}
+function skip(){if(!cur)return;hist.push(snap(cur,'s'));back(cur);next()}
+$('undo').onclick=()=>{clearTimeout(tm);
+  /* קודם מבטלים את התשובה שנבחרה עכשיו, ועונים שוב על אותה מילה */
+  if(ans&&cur){if(ans.ok){if(ans.po===undefined)delete okc[cur.id];else okc[cur.id]=ans.po;save()}ans=null;draw();return}
+  const h=hist.pop();if(!h)return;
+  if(h.k==='y')known.delete(h.w.id);else{const i=queue.lastIndexOf(h.w);if(i>=0)queue.splice(i,1)}
+  const rs=(o,v)=>{if(v===undefined)delete o[h.w.id];else o[h.w.id]=v};rs(okc,h.po);rs(need,h.pn);rs(miss,h.pm);
+  clearTimeout(tm);if(cur)queue.unshift(cur);cur=h.w;flipped=false;ans=null;opts=makeOpts(cur);save();draw()};
+$('reset').onclick=()=>$('dlg').classList.add('on');
+$('newr').onclick=()=>build();
+/* ניהול הזיכרון: מחפשים מילה ומסמנים אותה יודע או מחזירים לתרגול */
+function drawWords(){const q=$('ws').value.trim().toLowerCase();if(!q){$('wl').innerHTML='';return}
+  const r=W.filter(w=>(w.as||w.en).toLowerCase().includes(q)||w.en.toLowerCase().includes(q)||w.he.includes(q)).slice(0,8);
+  $('wl').innerHTML=r.length?r.map(w=>{const k=known.has(w.id);return '<div class="wr"><span><b>'+esc(w.as||w.en)+'</b> · '+esc(w.he)+' · '+(k?'יודע':(okc[w.id]||0)+' מתוך '+needOf(w))+'</span><button type="button" data-w="'+esc(w.id)+'">'+(k?'להחזיר לתרגול':'לסמן יודע')+'</button></div>'}).join(''):'<p class="pool">לא נמצאה מילה.</p>'}
+$('ws').oninput=drawWords;
+$('wl').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const id=b.dataset.w;if(known.has(id)){known.delete(id);okc[id]=0}else known.add(id);save();queue=queue.filter(w=>!known.has(w.id));if(cur&&known.has(cur.id))next();else draw();drawWords()};
+$('dn').onclick=()=>$('dlg').classList.remove('on');
+$('dy').onclick=()=>{known.clear();miss={};okc={};need={};resetSeen=Date.now();save();$('dlg').classList.remove('on');build()};
+$('gl').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;cats=cats.includes(c)?cats.filter(x=>x!==c):[...cats,c];save();build()};
+$('lv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l;lvls=lvls.includes(l)?lvls.filter(x=>x!==l):[...lvls,l].sort();save();build()};
+$('md').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;clearTimeout(tm);mode=b.dataset.m;save();ans=null;opts=cur?makeOpts(cur):[];draw()};
+$('sz').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;size=+b.dataset.z;save();build()};
+$('allc').onclick=()=>{cats=G.map((g,i)=>String(i));save();build()};
+$('nonec').onclick=()=>{cats=[];save();build()};
+try{if(!localStorage.getItem(KEY))$('pick').open=true}catch(e){$('pick').open=true}
+document.addEventListener('keydown',e=>{if($('dlg').classList.contains('on')||e.target.closest('.pick'))return;if(mode==='q'){if(!ans&&e.key>='1'&&e.key<='4')pick(+e.key-1);else if(ans&&e.key==='Enter'){e.preventDefault();after()}else if(!ans&&e.key==='ArrowDown')skip();return}
+  if(e.key==='ArrowLeft')yes();else if(e.key==='ArrowRight')no();else if(e.key==='ArrowDown')skip()});
+build();
+}
+</script>
+</body>
+</html>
